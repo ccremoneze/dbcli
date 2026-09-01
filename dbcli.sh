@@ -62,6 +62,13 @@ show_usage() {
   printf '  %s%s%s sudo db-fwd connect <database-name>\n' "$BOLD" "$GREEN" "$RESET"
   printf '  %s%s%s sudo db-fwd connect              %s# pick interactively%s\n' "$BOLD" "$GREEN" "$RESET" "$DIM" "$RESET"
 
+  print_section "▸" "SWITCH DATABASE (same Teleport host)"
+  printf '  %sSome Cloud SQL instances expose more than one Postgres database on one proxy.%s\n' "$DIM" "$RESET"
+  printf '  %sstaging-europe-gobroker / sandbox-europe-gobroker: default is gobroker.%s\n' "$DIM" "$RESET"
+  printf '  In pgcli, stay on the same session and run:\n'
+  printf '  %s%s%s \\c gomari\n' "$BOLD" "$GREEN" "$RESET"
+  printf '  %s%s%s \\c gobroker\n' "$BOLD" "$GREEN" "$RESET"
+
   print_section "▸" "DISCONNECT"
   printf '  %s%s%s db-fwd stop --db <database-name>   %s# stop one%s\n' "$BOLD" "$GREEN" "$RESET" "$DIM" "$RESET"
   printf '  %s%s%s db-fwd stop --all                  %s# stop all%s\n' "$BOLD" "$GREEN" "$RESET" "$DIM" "$RESET"
