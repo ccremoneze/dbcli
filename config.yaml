@@ -1,0 +1,368 @@
+teleport_proxy: teleport.tradetalk.us:443
+teleport_auth: google
+db_client_command: 'open -a "TablePlus" "{{.URL}}"'
+hostname_suffix: localdb
+local_port: 5433
+
+profiles:
+  - name: eu-staging-ro
+    connections:
+      - database: staging-europe-gobroker
+        user: teleport-db-readonly-staging@staging-225518.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - staging.europe.db
+        host_aliases:
+          - gomari.staging.europe.db
+        disable_generated_aliases: true
+  - name: eu-staging-rw
+    connections:
+      - database: staging-europe-gobroker
+        user: teleport-db-readwrite-staging@staging-225518.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - rw.staging.europe.db
+        host_aliases:
+          - gomari.rw.staging.europe.db
+        disable_generated_aliases: true
+  - name: us-staging-ro
+    connections:
+      - database: staging-pg-database
+        user: teleport_readonly_staging
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - staging.us.db
+        host_aliases:
+          - database.staging.us.db
+        disable_generated_aliases: true
+      - database: staging-pg-gotrader
+        user: teleport_readonly_staging
+        target_database: gotrader
+        hostname: gotrader
+        host_suffixes:
+          - staging.us.db
+        disable_generated_aliases: true
+      - database: staging-pg-ledgie
+        user: teleport_readonly_staging
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - staging.us.db
+        disable_generated_aliases: true
+  - name: us-staging-rw
+    connections:
+      - database: staging-pg-database
+        user: teleport_readwrite_staging
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - rw.staging.us.db
+        host_aliases:
+          - database.rw.staging.us.db
+        disable_generated_aliases: true
+      - database: staging-pg-gotrader
+        user: teleport_readwrite_staging
+        target_database: gotrader
+        hostname: gotrader
+        host_suffixes:
+          - rw.staging.us.db
+        disable_generated_aliases: true
+      - database: staging-pg-ledgie
+        user: teleport_readwrite_staging
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - rw.staging.us.db
+        disable_generated_aliases: true
+  - name: us-prod-ro
+    connections:
+      - database: prod-pg-gobroker-replica
+        user: teleport_readonly_prod
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - prod.us.db
+        host_aliases:
+          - database.prod.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-gotrader-replica
+        user: teleport_readonly_prod
+        target_database: gomari
+        hostname: gotrader
+        host_suffixes:
+          - prod.us.db
+        host_aliases:
+          - gomari.prod.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-ledgie-live-replica
+        user: teleport_readonly_prod
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - prod.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-gobroker-replica
+        user: teleport_readonly_prod
+        target_database: security_master
+        hostname: security-master
+        host_suffixes:
+          - prod.us.db
+        disable_generated_aliases: true
+  - name: us-prod-rw
+    connections:
+      - database: prod-pg-gobroker
+        user: teleport_readwrite_prod
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - rw.prod.us.db
+        host_aliases:
+          - database.rw.prod.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-gotrader
+        user: teleport_readwrite_prod
+        target_database: gomari
+        hostname: gotrader
+        host_suffixes:
+          - rw.prod.us.db
+        host_aliases:
+          - gomari.rw.prod.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-ledgie-live
+        user: teleport_readwrite_prod
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - rw.prod.us.db
+        disable_generated_aliases: true
+  - name: eu-sandbox-ro
+    connections:
+      - database: sandbox-europe-gobroker
+        user: teleport-db-readonly-sandbox@production-225518.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - sandbox.europe.db
+        host_aliases:
+          - gomari.sandbox.europe.db
+        disable_generated_aliases: true
+      - database: sandbox-europe-ledgie
+        user: teleport-db-readonly-sandbox@production-225518.iam
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - sandbox.europe.db
+        disable_generated_aliases: true
+  - name: eu-sandbox-rw
+    connections:
+      - database: sandbox-europe-gobroker
+        user: teleport-db-readwrite-sandbox@production-225518.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - rw.sandbox.europe.db
+        host_aliases:
+          - gomari.rw.sandbox.europe.db
+        disable_generated_aliases: true
+      - database: sandbox-europe-ledgie
+        user: teleport-db-readwrite-sandbox@production-225518.iam
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - rw.sandbox.europe.db
+        disable_generated_aliases: true
+  - name: eu-prod-ro
+    connections:
+      - database: production-europe-gobroker
+        user: teleport-db-readonly-prod@production-225518.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - prod.europe.db
+        host_aliases:
+          - gomari.prod.europe.db
+        disable_generated_aliases: true
+      - database: production-europe-ledgie
+        user: teleport-db-readonly-prod@production-225518.iam
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - prod.europe.db
+        disable_generated_aliases: true
+      - database: production-europe-events
+        user: teleport-db-readonly-prod@production-225518.iam
+        target_database: event
+        hostname: events
+        host_suffixes:
+          - prod.europe.db
+        disable_generated_aliases: true
+  - name: eu-prod-rw
+    connections:
+      - database: production-europe-gobroker
+        user: teleport-db-readwrite-prod@production-225518.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - rw.prod.europe.db
+        host_aliases:
+          - gomari.rw.prod.europe.db
+        disable_generated_aliases: true
+      - database: production-europe-ledgie
+        user: teleport-db-readwrite-prod@production-225518.iam
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - rw.prod.europe.db
+        disable_generated_aliases: true
+      - database: production-europe-events
+        user: teleport-db-readwrite-prod@production-225518.iam
+        target_database: event
+        hostname: events
+        host_suffixes:
+          - rw.prod.europe.db
+        disable_generated_aliases: true
+  - name: us-sandbox-ro
+    connections:
+      - database: prod-pg-sandbox-replica
+        user: teleport_readonly_sandbox
+        target_database: sandbox_gobroker
+        hostname: gobroker
+        host_suffixes:
+          - sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-sandbox
+        user: teleport_readonly_sandbox
+        target_database: sandbox_gobroker
+        hostname: gobroker-primary
+        host_suffixes:
+          - sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-sandbox-replica
+        user: teleport_readonly_sandbox
+        target_database: security_master_sandbox
+        hostname: security-master
+        host_suffixes:
+          - sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-sandbox
+        user: teleport_readonly_sandbox
+        target_database: security_master_sandbox
+        hostname: security-master-primary
+        host_suffixes:
+          - sandbox.us.db
+        disable_generated_aliases: true
+      - database: sandbox-pg-event-streaming
+        user: teleport-db-readonly-sandbox@production-225518.iam
+        target_database: event
+        hostname: events
+        host_suffixes:
+          - sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-ledgie-mixed
+        user: teleport_readonly_sandbox
+        target_database: sandbox_ledgie
+        hostname: ledgie
+        host_suffixes:
+          - sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-gotrader-replica
+        user: teleport_readonly_sandbox
+        target_database: sandbox_gomari
+        hostname: gotrader
+        host_suffixes:
+          - sandbox.us.db
+        host_aliases:
+          - gomari.sandbox.us.db
+        disable_generated_aliases: true
+  - name: us-sandbox-rw
+    connections:
+      - database: prod-pg-sandbox
+        user: teleport_readwrite_sandbox
+        target_database: sandbox_gobroker
+        hostname: gobroker
+        host_suffixes:
+          - rw.sandbox.us.db
+        disable_generated_aliases: true
+      - database: sandbox-pg-event-streaming
+        user: teleport-db-readwrite-sandbox@production-225518.iam
+        target_database: event
+        hostname: events
+        host_suffixes:
+          - rw.sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-ledgie-mixed
+        user: teleport_readwrite_sandbox
+        target_database: sandbox_ledgie
+        hostname: ledgie
+        host_suffixes:
+          - rw.sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-gotrader
+        user: teleport_readwrite_sandbox
+        target_database: sandbox_gomari
+        hostname: gotrader
+        host_suffixes:
+          - rw.sandbox.us.db
+        host_aliases:
+          - gomari.rw.sandbox.us.db
+        disable_generated_aliases: true
+      - database: prod-pg-sandbox
+        user: teleport_readwrite_sandbox
+        target_database: security_master_sandbox
+        hostname: security-master
+        host_suffixes:
+          - rw.sandbox.us.db
+        disable_generated_aliases: true
+  - name: uk-sandbox-ro
+    connections:
+      - database: sandbox-uk-gobroker
+        user: teleport-db-readonly-sandbox@sandbox-uk-491815.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - sandbox.uk.db
+        host_aliases:
+          - gomari.sandbox.uk.db
+        disable_generated_aliases: true
+      - database: sandbox-uk-ledgie
+        user: teleport-db-readonly-sandbox@sandbox-uk-491815.iam
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - sandbox.uk.db
+        disable_generated_aliases: true
+      - database: sandbox-uk-events
+        user: teleport-db-readonly-sandbox@sandbox-uk-491815.iam
+        target_database: event
+        hostname: events
+        host_suffixes:
+          - sandbox.uk.db
+        disable_generated_aliases: true
+  - name: uk-sandbox-rw
+    connections:
+      - database: sandbox-uk-gobroker
+        user: teleport-db-readwrite-sandbox@sandbox-uk-491815.iam
+        target_database: gobroker
+        hostname: gobroker
+        host_suffixes:
+          - rw.sandbox.uk.db
+        host_aliases:
+          - gomari.rw.sandbox.uk.db
+        disable_generated_aliases: true
+      - database: sandbox-uk-ledgie
+        user: teleport-db-readwrite-sandbox@sandbox-uk-491815.iam
+        target_database: ledgie
+        hostname: ledgie
+        host_suffixes:
+          - rw.sandbox.uk.db
+        disable_generated_aliases: true
+      - database: sandbox-uk-events
+        user: teleport-db-readwrite-sandbox@sandbox-uk-491815.iam
+        target_database: event
+        hostname: events
+        host_suffixes:
+          - rw.sandbox.uk.db
+        disable_generated_aliases: true
